@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills": {
+    "fiction-workshop": {
+      "source": "rhavekost/author-toolkit",
+      "sourceType": "github",
+      "skillPath": "skills/fiction-workshop/SKILL.md",
+      "computedHash": "28d76cb5d46e90c0657f427bbce157ed667bd5f4f73f916ccb8937bfdc9d9bf9"
+    },
+    "novel-architect": {
+      "source": "junaid18183/novel-architect-skills",
+      "sourceType": "github",
+      "skillPath": "skills/novel-architect/SKILL.md",
+      "computedHash": "301fb79d5a4ac4b62eaf304b2c493c76591d12abb48fcdc64dde03c741d002f6"
+    },
+    "novel-control-station": {
+      "source": "jingtai123/novel-control-station-skill",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "24b42b5274746f49117159dd6c232803d436e64a703c8ae283861294e0039a7f"
+    },
+    "novel-creator": {
+      "source": "mave99a/novel-skill",
+      "sourceType": "github",
+      "skillPath": "skills/novel-creator/SKILL.md",
+      "computedHash": "8210ae464d681414d3708789578e7d59034b39e57df8c2a41f7d18f2135ac3c2"
+    }
+  }
+}
