@@ -13,7 +13,7 @@
 | 2 | **novel-architect** | 搭框架 | 非交互式，一次生成概念/人物/分章大纲/反转矩阵（轻量版） |
 | 3 | **novel-creator** | 写初稿 | 基于框架逐章写作，3000-3500字/章，无RPG交互，无诗词题记 |
 | 4 | **fiction-workshop** | 打磨修改 | 结构编辑→文笔润色→连续性检查 |
-| 🆕 | **novel-validator** | 确定性校验 | 11 条机械规则预检（计数/匹配，零 LLM 成本），编辑审查的质量闸门 |
+| 🆕 | **novel-validator** | 确定性校验 | 12 条机械规则预检（计数/匹配，零 LLM 成本），编辑审查的质量闸门 |
 | 5 | **fiction-editor** | 审查打回 | 33维审计（temp=0）+ 加固修订循环（AI痕迹比较），最多 3 轮打回 |
 | 6 | **book-cover-design** | 封面设计 | 根据类型匹配风格，生成 AI 绘图 prompt |
 | 7 | **publish-to-fanqie** | 番茄发布 | 章节拆分/元数据/敏感自查/发布包 |
@@ -47,7 +47,7 @@ Phase 0: [主会话] WebSearch 抓取热点 → 用户确认
 Phase 1-3: [并行 3 Agent × 3 Phase] Architect → Creator → Workshop
     (每篇独立 sub-agent，3 篇同时推进)
     ↓
-Phase 3.5: [并行 3 Agent] novel-validator（11 条确定性规则，零 LLM 成本）
+Phase 3.5: [并行 3 Agent] novel-validator（12 条确定性规则，零 LLM 成本）
     ↓
 Phase 4: [并行 3 Agent] fiction-editor（33 维审计 temp=0 + 加固修订循环）
     ↓
@@ -68,8 +68,9 @@ Phase 6: [主会话] 输出汇总 README
 - 人物名 2-3 字，英文术语首次加中文注释
 - 编辑审查：🔴致命≥1 或 AI痕迹致命≥1 → 直接打回，最多 3 轮
 - 🆕 编辑审查含加固修订循环：每次修订后比较 AI 痕迹计数，痕迹增加则丢弃修订
-- 🆕 确定性校验（novel-validator）：11 条机械规则预检（破折号/疲劳词/过渡词密度等），零 LLM 成本
+- 🆕 确定性校验（novel-validator）：12 条机械规则预检（破折号/疲劳词/过渡词密度/试读截止线等），零 LLM 成本
 - 🆕 逐书规则（book_rules.md）：每篇小说可选自定义禁忌模式、疲劳词表、额外审计维度
+- 🆕 试读截止线：每篇 1 处 `<!-- 试读截止 -->` 标记，位置 ≥40% 全篇字数，必须落在最强钩子上
 - 流水线支持断点恢复：每 Phase 写入 checkpoint.json（含多 Agent 状态追踪）
 
 ## 已完成作品
@@ -92,5 +93,5 @@ Phase 6: [主会话] 输出汇总 README
 | `/pipeline --retry-agent <id>` | 🆕 重试多 Agent 模式中失败的单个 Agent |
 | `/pipeline --phase 1` | 仅执行 Phase 1（架构），不继续后续 |
 | `/pipeline --edit-only` | 仅对已有 06-final.md 执行编辑审查 |
-| `/validator --slug <slug>` | 🆕 对某篇小说运行确定性 11 条机械校验 |
+| `/validator --slug <slug>` | 🆕 对某篇小说运行确定性 12 条机械校验 |
 | `/validator --batch <日期>` | 🆕 批量校验某日全部稿件 |

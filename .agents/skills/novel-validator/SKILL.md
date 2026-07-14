@@ -1,7 +1,7 @@
 ---
 name: novel-validator
 description: |
-  Deterministic pre-editor manuscript checker. 11 Boolean/pass-fail rules executed at zero LLM cost.
+  Deterministic pre-editor manuscript checker. 12 Boolean/pass-fail rules executed at zero LLM cost.
   Counts, matches, compares — never interprets. Produces a validation report that feeds into
   the fiction-editor's qualitative audit.
 
@@ -15,7 +15,7 @@ description: |
 
 # Novel Validator — 确定性稿件校验器
 
-对小说稿件执行 11 条机械规则校验。你是计数器，不是评论家。
+对小说稿件执行 12 条机械规则校验。你是计数器，不是评论家。
 
 ## 核心哲学
 
@@ -34,7 +34,7 @@ description: |
 
 - **稿件**：`outputs/YYYY-MM-DD/<slug>/06-final.md`（优先）或 `05-draft.md`
 - **可选**：`outputs/YYYY-MM-DD/<slug>/book_rules.md`（自定义逐书规则）
-- **参考文件**：`references/validation-rules.md`（11 条规则的完整定义、正则、阈值）
+- **参考文件**：`references/validation-rules.md`（12 条规则的完整定义、正则、阈值）
 
 ---
 
@@ -116,7 +116,7 @@ description: |
 
 ### Step 4：逐规则执行
 
-按 1→11 顺序执行每条规则。
+按 1→12 顺序执行每条规则。
 
 对每条规则：
 1. 在目标文本中搜索/匹配
@@ -150,7 +150,7 @@ description: |
 ## 硬性边界
 
 ### 你必须做
-- 逐条执行 11 条规则，不可跳过
+- 逐条执行 12 条规则，不可跳过
 - 记录每条规则的实际计数值和阈值
 - 对 ❌ FAIL 提供精确位置引用
 - 区分叙述和对话（规则 #5/6/7/8 仅检查叙述）

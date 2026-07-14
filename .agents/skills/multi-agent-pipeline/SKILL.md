@@ -4,7 +4,7 @@ description: |
   Multi-agent parallel novel production pipeline. Replaces single-session sequential execution
   with dedicated sub-agents spawned per story per phase. 3 stories can be processed in parallel
   through Architect → Creator → Workshop → Validator → Editor phases.
-  Features deterministic pre-validation (11 rules, zero LLM cost), 33-dimension hardened audit,
+  Features deterministic pre-validation (12 rules, zero LLM cost), 33-dimension hardened audit,
   and per-book customizable rules.
 
   TRIGGERS:
@@ -48,7 +48,7 @@ Phase 6: [主会话] 汇总报告
 | 3 篇处理 | 串行（篇1→篇2→篇3） | 并行（3 Agent 同时） |
 | 上下文窗口 | 所有 Phase 共享 | 每个 Phase 独立 Agent 上下文 |
 | 失败隔离 | 一篇失败可能影响后续 | 单 Agent 失败不影响其他篇 |
-| 确定性校验 | 无 | 11 条机械规则预检 |
+| 确定性校验 | 无 | 12 条机械规则预检 |
 | 审计一致性 | 依赖单会话稳定性 | temp=0 保证每次相同 |
 | 修订循环 | 简单打回-重审 | 加固循环 + AI 痕迹比较 |
 

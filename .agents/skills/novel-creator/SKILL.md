@@ -126,6 +126,8 @@ Every chapter ends with:
 
 **NOT**: vague foreboding ("事情似乎没那么简单"), fake cliffhangers (withholding an answer the character already knows), or random shocks unrelated to existing threads.
 
+**Trial Reading Cutoff Hook**: A single cutoff point is placed at >=40% of the novel's total character count. This is the point where a serialized reader must decide to pay to continue reading. The cutoff must land on the strongest available hook — it should be at least as compelling as any chapter-end hook, because it carries a direct economic consequence. Only one `<!-- 试读截止 -->` marker per novel.
+
 ### AI Pattern Avoidance (from `novel-control-station/references/authenticity-and-de-ai-pass.md`)
 
 Actively avoid these patterns while writing:
@@ -152,17 +154,20 @@ For each chapter, follow this sequence:
 2. Check the foreshadowing ledger — what must be planted or recalled in this chapter?
 3. If this is a reversal chapter, re-read the full reversal entry in `04-reversals.md`
 4. Identify: the chapter's mission, the opening hook, the ending hook
+5. Identify: the designated trial reading cutoff point from the outline — know which chapter and which sentence will carry the one and only cutoff hook
 
 ### While Writing
 5. Write the chapter in full. Don't edit while drafting — get the scene down.
 6. Ensure every scene unit has: want → obstacle → change → carry-forward
 7. Execute any scheduled foreshadowing plants (make them read as natural detail)
 8. Execute any scheduled foreshadowing recalls (don't over-explain — trust the reader)
+8a. When writing the chapter that contains the designated cutoff point, insert `<!-- 试读截止 -->` on its own line immediately after the hook sentence. Only one marker per novel.
 
 ### After Writing (Self-Review)
 9. **Count characters** (Chinese chars only). Must be 3000-3500. Adjust if needed.
 10. **Checklist**:
     - [ ] Chapter-end hook creates genuine necessity for next chapter?
+    - [ ] If this is the cutoff chapter: trial reading cutoff marker (`<!-- 试读截止 -->`) inserted? Position >=40% of total novel Chinese character count? Cutoff lands on a hook?
     - [ ] If reversal chapter: all 4 steps (Plant→Misdirect→Reveal→Fallout) executed?
     - [ ] Character decisions consistent with established psychology?
     - [ ] Any abstract emotion labels? Perfect parallel structures? One-sentence paragraph chains? Pseudo-depth slogans?
@@ -178,7 +183,7 @@ After all chapters written:
 1. Concatenate into `05-draft.md` using the format above
 2. Verify: total ≥20,000 Chinese characters, 6-8 chapters, ≥3 reversals executed
 3. Verify: NO chapter sub-headings (一二三), NO poetry/lyrics, NO real names
-4. Quick global scan: do chapter hooks chain? Do reversals escalate? Are all foreshadowing plants from the ledger recalled?
+4. Quick global scan: do chapter hooks chain? Do reversals escalate? Are all foreshadowing plants from the ledger recalled? Is the `<!-- 试读截止 -->` marker present (exactly 1) at >=40% total character position?
 5. Write `（全书完）` at the end
 
 ---
@@ -192,6 +197,7 @@ After all chapters written:
 - Use `web-serial-natural` paragraph mode (2-4 sentences per paragraph)
 - Reference control-station craft documents during self-review
 - Produce ≥20,000 Chinese characters across 6-8 chapters
+- Insert exactly one `<!-- 试读截止 -->` marker in the novel at >=40% total character position, on the strongest hook
 
 ### Will NOT Do
 - Ask the user for choices (no RPG interaction)

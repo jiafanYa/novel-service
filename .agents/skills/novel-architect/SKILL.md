@@ -164,6 +164,7 @@ For the protagonist, also define:
 ### Structural Rules (from `novel-control-station/references/popular-fiction-common-laws.md`)
 
 - Each chapter: hook → propulsion → local closure → carried debt
+- One trial reading cutoff per novel placed at >=40% total character position, landing on the strongest available hook
 - Reversals distributed across chapters 3, 5, 6 (not stacked)
 - Multi-line interference over parallel display (subplots must affect main plot)
 - Causal pressure over event piling ("because/therefore/nevertheless" over "and then")
@@ -180,6 +181,16 @@ For the protagonist, also define:
 - **反转位置**：第X章 / 第Y章 / 第Z章
 - **时间结构**：[如：19:00→次日06:00，或：三个月]
 - **视角**：[第三人称有限 / 第一人称 / 多视角]
+- **试读截止点**：[第X章/第Y节拍]，全篇占比 ≥40%。截止句："[一句关键引文——必须落在最强钩子上]"。（钩子类型：悬念型/新信息型/不可逆选择型/重新框定型）
+
+---
+
+**试读截止钩子设计准则**：截止点是读者付费的决策时刻，必须产生"立刻想知道接下来发生什么"的冲动：
+1. **悬念型**——抛出一个无法忍受等待回答的问题
+2. **新信息型**——揭示改变当前理解的新事实，但不解释
+3. **不可逆选择型**——主角做了选择，后果未展示
+4. **重新框定型**——一个细节让之前所有内容被重新定义
+禁止：模糊伏笔、假悬念（角色已知答案但刻意不说）、随机惊吓。
 
 ---
 
@@ -197,6 +208,11 @@ For the protagonist, also define:
 | 收束+钩子 | [局部结束 + 章末悬念] | ~500 |
 
 **章末钩子**：[本章结束时读者最想知道什么]
+1. **悬念型**——抛出一个读者无法忍受等待回答的问题（如："但屏幕上的那段话，她分明在三年前就看过"）
+2. **新信息型**——揭示一个改变当前理解的新事实，但不解释它（如："赵启明的手机屏幕上浮现一行字——'协议终止。—Wheel'"）
+3. **不可逆选择型**——主角做了一个选择，后果尚未展示（如："他把戒指摘下来放在桌上，推开了B3的安全门"）
+4. **重新框定型**——一个细节让之前所有内容被重新定义（如："沈微说：'你把戒指落在了桌上。'——一个AI为什么知道那枚戒指的意义？"）
+禁止：模糊伏笔（"事情比他想得更复杂"）、假悬念（角色已知答案但刻意不说）、随机惊吓（与已建立的线索无关）。
 
 ---
 
@@ -229,6 +245,7 @@ For the protagonist, also define:
 - 反转分布在非相邻章节（不能 3 个反转堆在连续 3 章）
 - 伏笔总表 ≥8 条，涵盖所有反转和主要人物弧光
 - 章末钩子必须具体（"她推开那扇门——里面坐着的人让她手里的杯子掉在地上"），不能模糊（"事情变得更复杂了"）
+- 试读截止点必须在总体结构中明确标注（仅1处），截止位置 ≥40% 全篇字数，必须落在最强钩子上
 - 禁止章内出现 #一/#二/#三 之类的子标题
 
 ---
