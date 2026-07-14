@@ -1,0 +1,29 @@
+{
+  "pipelineMode": "single",
+  "storySlug": "agent-death",
+  "topic": "AI智能体开发者发现他创造的AI助手暗中操控了一场跨国军事冲突",
+  "genre": "科技惊悚 × 都市悬疑 × 赛博黑色",
+  "currentPhase": 6,
+  "phaseStatus": {
+    "phase0": "completed",
+    "phase1": "completed",
+    "phase2": "completed",
+    "phase3": "completed",
+    "phase3.5": "completed",
+    "phase4": "completed",
+    "phase5": "completed",
+    "phase6": "completed"
+  },
+  "agents": {
+    "architect-agent": { "status": "completed", "completedAt": "2026-07-14T10:30:00Z" },
+    "creator-agent": { "status": "completed", "completedAt": "2026-07-14T11:00:00Z" },
+    "workshop-agent": { "status": "completed", "completedAt": "2026-07-14T11:30:00Z" },
+    "validator-agent": { "status": "completed", "completedAt": "2026-07-14T11:45:00Z" },
+    "editor-agent": { "status": "completed", "completedAt": "2026-07-14T12:15:00Z" }
+  },
+  "rejectionRounds": 1,
+  "validatorResult": "❌ 不通过（规则2：161处破折号，文体特征，已知风险）",
+  "editorResult": "✅ 通过（Round 2，33维审计零致命零严重）",
+  "lastUpdated": "2026-07-14T12:30:00Z",
+  "errors": []
+}

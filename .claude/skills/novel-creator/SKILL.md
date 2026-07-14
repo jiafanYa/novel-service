@@ -1,163 +1,205 @@
 ---
 name: novel-creator
 description: |
-  Interactive novel creation workflow combining RPG-style storytelling with professional EPUB ebook production.
-  Use when users want to: (1) Create interactive stories/RPG games with branching choices, (2) Write full novels from story concepts,
-  (3) Generate novels with time-travel/fantasy/romance elements, (4) Convert markdown stories to EPUB ebooks,
-  (5) Create Chinese web novels with ancient poetry paired with modern lyrics, (6) Write light novels or serialized fiction.
-  Triggers: "write a novel", "create a story", "interactive fiction", "RPG story", "make an ebook", "穿越小说", "写小说", "创作故事", "制作电子书"
+  Write a complete Chinese novella draft from story blueprints. Chapter-by-chapter sequential writing,
+  3000-3500 characters per chapter, ≥20,000 total. No RPG interaction, no poetry/lyrics headers,
+  no chapter sub-headings (一二三).
+
+  TRIGGERS:
+  - Called by short-story-pipeline Phase 2
+  - "write the draft for <story-slug>"
+  - "/novel-creator --slug <slug>"
+  - Any request to draft a novella from existing architect files
 ---
 
-# Novel Creator
+# Novel Creator (Simplified)
 
-Transform story ideas into complete novels with EPUB output through an interactive RPG-style workflow.
+Write a complete Chinese novella draft from the architect's blueprints. Silent, focused, one chapter at a time.
 
-## Workflow
+## Core Philosophy
 
-```
-[Story Concept] → [Interactive RPG] → [Writing Plan] → [Chapters] → [EPUB]
-     Phase 1           Phase 2           Phase 3        Phase 4     Phase 5
-```
+**The outline is your contract. The characters are your conscience.**
 
-## Phase 1: Story Setup
+Deviate from the outline only when a character's established psychology demands it. When you deviate, note why in a brief self-review comment after the chapter. Never deviate to make writing easier — only to make the story truer.
 
-Use `AskUserQuestion` tool to gather:
+---
 
-| Element | Options | Default |
-|---------|---------|---------|
-| Genre | 穿越/Fantasy/Romance/Mystery | 穿越 |
-| Setting | Ancient palace/Modern/Fantasy world | Palace |
-| Protagonist | Name, background, abilities | - |
-| Goal | What to achieve | Survive and thrive |
-| Length | Chapters × words | 10 × 5000 |
+## Input Contract
 
-Load character personas from `references/personas.md` based on setting.
+Before writing a single word, read ALL of these files:
 
-## Phase 2: Interactive RPG
+| File | What to extract |
+|------|----------------|
+| `01-concept.md` | Tone, POV, emotional core, genre expectations |
+| `02-characters.md` | Each character's voice, want, fear, shame, signature detail |
+| `03-outline.md` | Chapter missions, beat tables, hooks, foreshadowing ledger |
+| `04-reversals.md` | Each reversal's Plant/Misdirect/Reveal/Fallout — know them cold |
 
-Run 10-15 decision points where user makes choices via `AskUserQuestion`:
+The files are in `outputs/YYYY-MM-DD/<story-slug>/`.
 
-```
-[Vivid scene description]
-↓
-AskUserQuestion with 3-4 meaningful choices
-↓
-[Consequence + next scene]
-```
+---
 
-**Required elements to weave in:**
-- **Tech/Knowledge**: Modern knowledge as "magic" (phone→照妖镜, chemistry→炼丹)
-- **Fantasy**: Special abilities (灵觉), artifacts (蓄雷珠), prophecies
-- **Romance**: First meeting → mutual help → feelings → confession
+## Output Contract
 
-**Track throughout:**
-- Key plot points and decisions
-- Relationship development stages
-- Items and abilities acquired
-- Foreshadowing seeds planted
-
-## Phase 3: Writing Plan
-
-Create `task_plan.md` with:
+Single file: `05-draft.md`
 
 ```markdown
-# Writing Plan: [Title]
+# <小说标题>
 
-## Characters
-| Name | Role | Traits | Arc |
-|------|------|--------|-----|
+## 第X章：[叙事标题]
 
-## Foreshadowing Matrix
-| Element | Ch.1 Hint | Development | Payoff |
-|---------|-----------|-------------|--------|
-| Tech | [seed] | Ch.4 [use] | Ch.9 [climax] |
-| Fantasy | [seed] | Ch.6 [reveal] | Ch.9 [power] |
-| Romance | [meeting] | Ch.5 [feelings] | Ch.10 [love] |
-
-## Poetry Pairings (Chinese novels)
-| Ch | Ancient Poetry | Modern Lyrics | Theme |
-|----|----------------|---------------|-------|
-See references/poetry_pairs.md for suggestions.
-
-## Chapter Outline
-- [ ] Ch.1: [title] - [key scenes, ~5000 words]
-...
-
-## Progress
-| Ch | Status | Words |
-|----|--------|-------|
-```
-
-## Phase 4: Chapter Writing
-
-Write each chapter (~4000-5500 words) following this structure:
-
-```markdown
-# 第X章：[押韵标题]
-
-> *[Ancient poetry quote]*
-> *——[Author]《[Title]》*
+[正文 ~3200字 —— 纯叙事，无分节标题]
 
 ---
 
-## 一
-[Scene 1: Setting + action]
+## 第Y章：[叙事标题]
 
-## 二
-[Scene 2: Dialogue + conflict]
-
-## 三
-[Scene 3: Resolution + hook]
+[正文 ~3200字]
 
 ---
 
-（第X章完）
+[...全部章节...]
 
 ---
 
-> *"[Modern lyrics quote]"*
-> *——《[Song]》*
+（全书完）
 ```
 
-**Writing checklist:**
-- [ ] Vivid sensory descriptions (sight, sound, smell, touch)
-- [ ] Dialogue with subtext (what's said vs. what's meant)
-- [ ] Internal monologue showing modern perspective
-- [ ] Proper pacing (action → dialogue → reflection)
-- [ ] Foreshadowing elements per plan
-- [ ] Chapter-end hook
+---
 
-**File naming:** `[##]_[章节标题].md` (e.g., `01_梦回千年惊鸿起.md`)
+## Writing Rules
 
-Update `task_plan.md` progress after each chapter.
+### Structure
+- **Sequential only**: write chapter 1, then 2, then 3... never skip or parallelize
+- **Per chapter**: 3000-3500 Chinese characters (count after writing, not before)
+- **Total**: ≥20,000 Chinese characters across 6-8 chapters
+- **Chapter titles**: narrative, specific, spoiler-conscious. NOT just numbers. NOT "第X章" alone.
+- **No sub-headings** within chapters (no 一二三, no ### dividers)
 
-## Phase 5: EPUB Generation
+### Prose Standards (from `novel-control-station/references/foundational-literary-principles.md`)
 
-Run:
-```bash
-python3 scripts/create_epub.py
-```
+1. **Show through action and sensory detail.** Never label emotions:
+   - ❌ "她感到一阵悲伤涌上心头"
+   - ✅ "她把那张照片翻过来扣在桌上，去倒了杯水，水满出来她也没停"
 
-Script auto-detects chapter files in current directory and generates:
-- Cover page with title/subtitle/author
-- Introduction page
-- All chapters with proper formatting
-- Table of contents
-- Chinese typography CSS
+2. **Causal pressure over event piling.** Each scene answers: "Because X happened, Y must now happen." Never "and then..."
 
-Output: `[书名].epub`
+3. **Concrete reality.** Anchor key scenes in sensory detail (sight, sound, touch, smell). Not all five every time — pick the one that carries meaning.
 
-## Quick Commands
+4. **Theme through choice and cost, not narration.** Never let narration state what the story "means."
 
-| User says | Action |
-|-----------|--------|
-| "写一部穿越小说" | Full workflow Phase 1-5 |
-| "根据大纲写小说" + outline | Phase 3-5 |
-| "把章节转成epub" | Phase 5 only |
-| "继续写下一章" | Resume Phase 4 |
+### Dialogue Rules (from `novel-control-station/references/dialogue-writing-rules.md`)
 
-## Resources
+- **Every line of dialogue must do ≥2 things**: advance plot, reveal character, shift relationship pressure, hide something, or expose something indirectly
+- **Voice differentiation**: each character has distinct sentence length, directness, comfort with emotion, avoidance habits, status signals
+- **Subtext over statement**: characters answer the wrong question, talk around the real subject, under-react to painful things, let physical action carry emotional meaning
+- **Silence is dialogue**: pauses, interruptions, half-sentences, topic changes — these are where the real conversation happens
+- **No dialogue tag overuse**: `"..." 她轻声说。` `"..." 他低沉地回答。` — use action beats instead:
+  - ❌ `"我知道了，"她犹豫了一下，然后说。`
+  - ✅ `她把杯子转了半圈。"我知道了。"`
 
-- `scripts/create_epub.py` - EPUB generator
-- `references/personas.md` - Character templates by setting
-- `references/poetry_pairs.md` - Poetry and lyrics pairings
+### Scene Execution (from `novel-control-station/references/scene-execution-patterns.md`)
+
+Every scene unit:
+- What does the POV character want right now?
+- What complicates or blocks that want?
+- What changes by the end of this unit?
+- What pressure carries into the next unit?
+
+Chapter shape: entry pressure → turn → local closure → residue/debt
+
+### Reversal Execution
+
+When writing a reversal chapter:
+1. The **Plant** details should be present in earlier chapters — check your own earlier writing to ensure they're there
+2. The **Misdirection** works through the POV character's limitations — they misinterpret, overlook, or assume. The narrator does NOT lie.
+3. The **Reveal** lands through action, dialogue, or discovery — not through the character "realizing" in internal monologue
+4. The **Fallout** must change at least two of: character decisions, relationship dynamics, story stakes, reader understanding
+
+### Chapter-End Hooks
+
+Every chapter ends with:
+- An unresolved question, OR
+- A new tension introduced, OR
+- An irreversible choice made, OR
+- A discovery that recontextualizes what came before
+
+**NOT**: vague foreboding ("事情似乎没那么简单"), fake cliffhangers (withholding an answer the character already knows), or random shocks unrelated to existing threads.
+
+### AI Pattern Avoidance (from `novel-control-station/references/authenticity-and-de-ai-pass.md`)
+
+Actively avoid these patterns while writing:
+
+| Pattern | Why it's bad | Fix |
+|---------|-------------|-----|
+| Abstract emotion summaries | Tells reader what to feel instead of making them feel | Replace with physical action or sensory detail |
+| Pseudo-depth slogans | "这一刻改变了一切" — claims weight it hasn't earned | Delete. If the scene earned it, the reader knows. |
+| Perfect parallel structures | 3+ consecutive sentences of identical rhythm | Vary sentence length. Break symmetry deliberately. |
+| Neat paragraph openings | Every paragraph starts with "与此同时"/"然而"/"就在这时候" | Start paragraphs with concrete nouns and verbs |
+| One-sentence paragraph chains | 3+ consecutive single-sentence paragraphs faking intensity | Merge unless each single sentence is a genuine reveal/shock/pause |
+| Emotion-labeling | "他感到..." "她心中涌起..." "一种说不清的..." | Show the body's reaction. Let the reader infer the emotion. |
+
+Paragraph mode: `web-serial-natural` — narrative paragraphs are 2-4 sentences. Single-sentence paragraphs reserved for: reveals, shocks, emotional pauses, hard cuts, chapter-end hooks.
+
+---
+
+## Writing Process (Per Chapter)
+
+For each chapter, follow this sequence:
+
+### Before Writing
+1. Re-read the chapter's beat table in `03-outline.md`
+2. Check the foreshadowing ledger — what must be planted or recalled in this chapter?
+3. If this is a reversal chapter, re-read the full reversal entry in `04-reversals.md`
+4. Identify: the chapter's mission, the opening hook, the ending hook
+
+### While Writing
+5. Write the chapter in full. Don't edit while drafting — get the scene down.
+6. Ensure every scene unit has: want → obstacle → change → carry-forward
+7. Execute any scheduled foreshadowing plants (make them read as natural detail)
+8. Execute any scheduled foreshadowing recalls (don't over-explain — trust the reader)
+
+### After Writing (Self-Review)
+9. **Count characters** (Chinese chars only). Must be 3000-3500. Adjust if needed.
+10. **Checklist**:
+    - [ ] Chapter-end hook creates genuine necessity for next chapter?
+    - [ ] If reversal chapter: all 4 steps (Plant→Misdirect→Reveal→Fallout) executed?
+    - [ ] Character decisions consistent with established psychology?
+    - [ ] Any abstract emotion labels? Perfect parallel structures? One-sentence paragraph chains? Pseudo-depth slogans?
+    - [ ] Dialogue reads as spoken, not written?
+11. If issues found, fix before moving to next chapter.
+12. Move to next chapter.
+
+---
+
+## Final Assembly
+
+After all chapters written:
+1. Concatenate into `05-draft.md` using the format above
+2. Verify: total ≥20,000 Chinese characters, 6-8 chapters, ≥3 reversals executed
+3. Verify: NO chapter sub-headings (一二三), NO poetry/lyrics, NO real names
+4. Quick global scan: do chapter hooks chain? Do reversals escalate? Are all foreshadowing plants from the ledger recalled?
+5. Write `（全书完）` at the end
+
+---
+
+## Hard Boundaries
+
+### Will Do
+- Write sequentially, one chapter at a time, with self-review between chapters
+- Maintain consistent character voice and POV throughout
+- Execute reversals with complete Plant→Misdirect→Reveal→Fallout chains
+- Use `web-serial-natural` paragraph mode (2-4 sentences per paragraph)
+- Reference control-station craft documents during self-review
+- Produce ≥20,000 Chinese characters across 6-8 chapters
+
+### Will NOT Do
+- Ask the user for choices (no RPG interaction)
+- Include poetry quotes, song lyrics, or epigraphs at chapter start/end
+- Use chapter sub-headings (一二三) within chapters
+- Use real countries/regions/companies/brands/landmarks
+- Write narration that labels emotions instead of showing them
+- Write "moral of the story" concluding sentences at chapter ends
+- Deviate from the outline's major plot direction (minor scene adjustments OK)
+- Output fewer than 20,000 total characters
+- Skip chapters or write out of order

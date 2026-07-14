@@ -8,10 +8,11 @@
       "computedHash": "28d76cb5d46e90c0657f427bbce157ed667bd5f4f73f916ccb8937bfdc9d9bf9"
     },
     "novel-architect": {
-      "source": "junaid18183/novel-architect-skills",
-      "sourceType": "github",
+      "source": "local",
+      "sourceType": "local",
       "skillPath": "skills/novel-architect/SKILL.md",
-      "computedHash": "301fb79d5a4ac4b62eaf304b2c493c76591d12abb48fcdc64dde03c741d002f6"
+      "computedHash": "local-customized-2026-07-06",
+      "note": "Rewritten from junaid18183/novel-architect-skills. Lightweight non-interactive version for pipeline use."
     },
     "novel-control-station": {
       "source": "jingtai123/novel-control-station-skill",
@@ -20,10 +21,11 @@
       "computedHash": "24b42b5274746f49117159dd6c232803d436e64a703c8ae283861294e0039a7f"
     },
     "novel-creator": {
-      "source": "mave99a/novel-skill",
-      "sourceType": "github",
+      "source": "local",
+      "sourceType": "local",
       "skillPath": "skills/novel-creator/SKILL.md",
-      "computedHash": "8210ae464d681414d3708789578e7d59034b39e57df8c2a41f7d18f2135ac3c2"
+      "computedHash": "local-customized-2026-07-06",
+      "note": "Rewritten from mave99a/novel-skill. Simplified version: no RPG, no poetry, no EPUB generation."
     }
   }
 }

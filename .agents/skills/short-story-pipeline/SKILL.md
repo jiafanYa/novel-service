@@ -5,6 +5,10 @@ description: |
   抓取当日热门话题，生成 3 篇小说主题，每篇至少 3 个反转、不少于 2 万字框架，
   按照「日期/小说名」目录结构保存所有稿件文件，经过严格编辑审查后方可发布到番茄小说平台。
 
+  支持两种执行模式：
+  - 传统模式（默认）：单会话顺序执行，所有 Phase 在同一上下文中角色切换
+  - 多 Agent 模式（--multi-agent）：每篇小说独立 sub-agent 并行执行，3 篇同时推进
+
   TRIGGERS:
   - "开始今日短篇流水线" / "run daily short story pipeline"
   - "生成短篇小说" / "generate short stories"
@@ -16,6 +20,35 @@ description: |
 # 中篇小说每日流水线
 
 从抓取每日热点到产出 3 篇打磨完成的中篇小说（每篇 ≥2 万字框架，≥3 个反转），全自动流水线。
+
+## 执行模式
+
+### 传统模式（默认）
+
+输入 `/pipeline` 或不带 `--multi-agent` 标志时，使用本 skill 的传统单会话顺序模式。
+所有 Phase 在同一 Claude 会话中顺序执行，通过角色切换完成不同阶段的工作。
+
+### 多 Agent 并行模式
+
+输入 `/pipeline --multi-agent` 或 `/pipeline --parallel` 时，**立即路由到 `multi-agent-pipeline` skill**。
+
+路由行为：
+1. 检测 `--multi-agent` 或 `--parallel` 标志
+2. 保留用户的所有其他标志（`--theme`、`--story-count`、`--resume`、`--phase`、`--edit-only`、`--skip-phase`）
+3. 将全部参数透传给 `multi-agent-pipeline`
+4. 本 skill 不再继续执行——后续由 `multi-agent-pipeline` 全权处理
+
+**为什么路由而不是自包含**：多 Agent 模式的 sub-agent 管理、并行协调、加固修订循环等逻辑足够复杂，应作为独立 skill 维护。本 skill 保持简单，专注传统模式。
+
+### 模式对比
+
+| | 传统模式 | 多 Agent 模式 |
+|---|---|---|
+| 3 篇处理 | 串行 | 并行 |
+| Agent 隔离 | 同一上下文 | 每篇独立 sub-agent |
+| 确定性校验 | 无 | 11 条规则预检 |
+| 审计循环 | 简单打回-重审 | 加固循环 + AI 痕迹比较 |
+| 适用场景 | 单篇快速产出 | 日产 3 篇批量生产 |
 
 ## 输出目录结构
 
@@ -70,6 +103,81 @@ Phase 5: PUBLISH — 生成番茄小说发布包
    ↓
 Phase 6: 输出汇总
 ```
+
+---
+
+## 断点恢复机制
+
+### checkpoint.json
+
+每个 Phase 完成后，pipeline 在故事目录写入 `checkpoint.json`：
+
+```json
+{
+  "storySlug": "dingnei-last-night",
+  "currentPhase": 2,
+  "phaseStatus": {
+    "phase0": "completed",
+    "phase1": "completed",
+    "phase2": "in_progress",
+    "phase3": "pending",
+    "phase4": "pending",
+    "phase5": "pending",
+    "phase6": "pending"
+  },
+  "rejectionRounds": 0,
+  "lastUpdated": "2026-07-06T14:30:00Z",
+  "errors": []
+}
+```
+
+### 恢复逻辑
+
+当用户执行 `/pipeline --resume <date>` 或 `/pipeline --resume <date>/<slug>`：
+
+1. 读取 `outputs/<date>/<slug>/checkpoint.json`
+2. 找到第一个 `"pending"` 的 phase
+3. 从该 phase 开始继续执行（已完成 phase 跳过）
+4. 如果 phase 状态为 `"in_progress"`（上次中断），重新执行该 phase
+
+### 错误恢复
+
+| 中断 Phase | 恢复策略 |
+|------------|----------|
+| Phase 1 失败 | 重新生成 4 个架构文件 |
+| Phase 2 失败 | 从架构文件重新写 05-draft.md |
+| Phase 3 失败 | 从 05-draft.md 重新打磨 |
+| Phase 4 打回 ≤3 轮 | 返回 Phase 2 → Phase 3 → 重新提交 |
+| Phase 4 打回 >3 轮 | 保存 review-round-3.md，标记 checkpoint error，通知用户 |
+| Phase 5 失败 | 从 06-final.md 重新生成发布包 |
+
+---
+
+## Phase 间数据契约
+
+### Phase 0 → Phase 1
+**输入**：`outputs/YYYY-MM-DD/README.md`（热点 + 用户确认的主题）
+**输出**：`outputs/YYYY-MM-DD/<slug>/` 目录（由 pipeline 创建）
+
+### Phase 1 → Phase 2
+**必须文件**：`01-concept.md`, `02-characters.md`, `03-outline.md`, `04-reversals.md`
+**验证**：4 文件全部存在，各含所需章节标题，角色名符合规范，反转 ≥3
+
+### Phase 2 → Phase 3
+**必须文件**：`05-draft.md`
+**验证**：≥20,000 中文字符，6-8 章，≥3 反转已执行
+
+### Phase 3 → Phase 4
+**必须文件**：`06-final.md`
+**验证**：文件存在且字数 ≥20,000
+
+### Phase 4 → Phase 5
+**门禁**：`review-round-N.md` 结论为 `✅ 通过`
+**验证**：审查报告存在，裁决段明确写"通过"
+
+### Phase 5 → Phase 6
+**必须目录**：`publish/`（含 book-info.json, chapter-index.json, cover-prompt.md, sensitivity-check.md, chapters/）
+**验证**：所有文件存在，sensitivity-check 全部通过
 
 ---
 
@@ -556,11 +664,25 @@ publish/
 
 | 指令 | 行为 |
 |------|------|
-| `/pipeline` 或 "开始今日短篇流水线" | 执行完整 Phase 0→4 |
+| `/pipeline` 或 "开始今日短篇流水线" | 执行完整 Phase 0→6（传统单会话模式） |
+| `/pipeline --multi-agent` | 🆕 多 Agent 并行模式（3 篇同时推进，含确定性校验 + 加固审计） |
+| `/pipeline --parallel` | 🆕 同 `--multi-agent` 的简写 |
 | "/pipeline --theme <主题方向>" | 限定主题方向，如 "悬疑" "奇幻" "现实" |
 | "/pipeline --story-count 5" | 生成 5 篇而非默认 3 篇 |
 | "/pipeline --skip-phase 0" | 跳过热点抓取，直接用已有主题 |
-| "/pipeline --resume <日期>" | 恢复某日未完成的流水线 |
+| "/pipeline --resume <日期>" | 恢复某日未完成的流水线（自动检测执行模式） |
+| "/pipeline --resume <日期>/<slug>" | 恢复特定某篇小说的流水线 |
+| "/pipeline --retry-agent <id>" | 🆕 重试多 Agent 模式中失败的单个 Agent |
+| "/pipeline --phase 1" | 仅执行 Phase 1（架构），不继续后续 |
+| "/pipeline --edit-only" | 仅对已有 06-final.md 执行编辑审查 |
+
+## 交互边界
+
+| Phase | 交互模式 |
+|-------|----------|
+| Phase 0 | **仅此处需要用户交互**：确认/调整/替换主题 |
+| Phase 1-6 | **全程非交互**：自动执行，仅在 Phase 4 打回超过 3 轮或发生错误时通知用户 |
+| Pipeline 完成 | 汇总展示产出，不等待用户确认 |
 
 ---
 
